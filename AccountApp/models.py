@@ -8,6 +8,10 @@ class Speciality(models.Model):
     name=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
     update_at=models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name="Specialitié"
+        verbose_name_plural="Specialitiés"
    
 # Create your models here.
 
@@ -24,6 +28,9 @@ class Doctor(User):
             Speciality,
             related_name="doctors"
         )
+    class Meta:
+            verbose_name="Docteur"
+            verbose_name_plural="Docteurs"
     
 number_validator=RegexValidator(
         regex= r'^\d{8}$',
@@ -40,6 +47,9 @@ class Patient(User):
     birth_date=models.DateField(validators= [validate_birth_date])
     created_at=models.DateTimeField(auto_now_add=True)
     update_at=models.DateTimeField(auto_now=True)
+    class Meta:
+            verbose_name="Patient"
+            verbose_name_plural="Patients"
 
 
 

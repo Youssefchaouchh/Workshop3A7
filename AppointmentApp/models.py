@@ -1,5 +1,10 @@
+from datetime import date
+
 from django.db import models
 from AccountApp.models import Doctor,Patient
+from django.utils import timezone
+from django.core.exceptions import ValidationError
+
 # Create your models here.
 
 class Appointement(models.Model):
@@ -23,6 +28,19 @@ class Appointement(models.Model):
     #patient=models.ForeignKey("AccountApp.Patient",on_delete=models.CASCADE,related_name="appointements")
     patient=models.ForeignKey(Patient,on_delete=models.CASCADE,related_name="appointements")
     
+    def clean(self):
+        modified_date=self._state.adding or (
+            Appointement.objects.filter(
+                pk=self.pk,appointment_date=self.appointment_date
+            )
+        )
+        
+        if modified_date and self.appointment_date <= timezone.localdate():
+            raise ValidationError("la date du rendez-vous doit être supérieur à la date d'aujourdhui")
+      
+    def __str__(self):
+                return f"le rdv est pour la raison {self.reason}"
+
     class Meta:
         ordering=["appointment_date"]
         constraints= [
@@ -32,4 +50,3 @@ class Appointement(models.Model):
                 violation_error_message="ce docteur posséde un rdv avec cette date"
             )
         ]
-    
