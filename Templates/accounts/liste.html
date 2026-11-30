@@ -1,0 +1,9 @@
+<h1>List of Doctors</h1>
+<a href="{% url 'addDoctor' %}">Ajouter un docteur</a>
+<ul>
+    {% for d in doctors %}
+        <li><a href="{% url 'doctorsDetails' d.pk %}">{{ d.username }}</a></li>
+    {% empty %}
+        <li>Aucun docteur pour le moment.</li>
+    {% endfor %}
+</ul>

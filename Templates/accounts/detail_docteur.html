@@ -1,0 +1,18 @@
+<h1>Detail Doctor {{ doctor.id }}</h1>
+<p>Nom : {{ doctor.first_name }} {{ doctor.last_name }} ({{ doctor.username }})</p>
+<p>Licence : {{ doctor.licence_number }}</p>
+<p>Téléphone : {{ doctor.phone }}</p>
+<p>Spécialités :
+    {% for s in doctor.specialities.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}aucune{% endfor %}
+</p>
+
+<h2>Rendez-vous</h2>
+<ul>
+{% for a in appointements %}
+    <li>{{ a.appointment_date|date:"d/m/Y" }} - Patient : {{ a.patient.username }} - {{ a.get_status_display }} ({{ a.duration_minutes }} min) : {{ a.reason }}</li>
+{% empty %}
+    <li>Aucun rendez-vous.</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'listedoctors' %}">Retour à la liste</a>
