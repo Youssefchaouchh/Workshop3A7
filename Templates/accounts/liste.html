@@ -1,9 +1,38 @@
-<h1>List of Doctors</h1>
+<h1>Liste des docteurs</h1>
+
+{% if user.is_authenticated %}
+    <p>Connecté en tant que <b>{{ user.username }}</b></p>
+    <a href="{% url 'logout' %}">Se déconnecter</a>
+{% else %}
+    <a href="{% url 'login' %}">Se connecter</a>
+{% endif %}
+
+<br><br>
 <a href="{% url 'addDoctor' %}">Ajouter un docteur</a>
-<ul>
-    {% for d in doctors %}
-        <li><a href="{% url 'doctorsDetails' d.pk %}">{{ d.username }}</a></li>
-    {% empty %}
-        <li>Aucun docteur pour le moment.</li>
-    {% endfor %}
-</ul>
+<a href="{% url 'listepatients' %}">Liste des patients</a>
+<br><br>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom d'utilisateur</th>
+            <th>Numéro de licence</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.licence_number }}</td>
+            <td>{{ d.phone }}</td>
+            <td><a href="{% url 'doctorsDetails' d.pk %}">Détails</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Aucun docteur trouvé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>

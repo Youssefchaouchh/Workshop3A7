@@ -1,9 +1,14 @@
-<h1>Ajouter un docteur</h1>
-
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Enregistrer</button>
-</form>
-
-<a href="{% url 'listedoctors' %}">Retour à la liste</a>
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Ajouter</title></head>
+<body>
+    <h1>Ajouter</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+    <br>
+    <a href="{% url 'listedoctors' %}">Retour</a>
+</body>
+</html>

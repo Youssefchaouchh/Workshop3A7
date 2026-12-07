@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rendez-vous de {{ patient.username }}</title>
+</head>
+<body>
+    <h1>Rendez-vous de {{ patient.username }}</h1>
+    <a href="{% url 'createRDV' patient.pk %}">+ Nouveau rendez-vous</a>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>#</th><th>Date</th><th>Docteur</th><th>Durée</th><th>Statut</th><th>Motif</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rdv in listerendezvous %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ rdv.appointment_date|date:"d/m/Y" }}</td>
+                <td>{{ rdv.doctor.username }}</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td>{{ rdv.get_status_display }}</td>
+                <td>{{ rdv.reason }}</td>
+                <td>
+                    <a href="{% url 'updateRDV' patient.pk rdv.pk %}">Modifier</a>
+                    <a href="{% url 'deleteRDVbypatient' patient.pk rdv.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">Aucun rendez-vous trouvé.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{% url 'listepatients' %}">Retour à la liste des patients</a>
+</body>
+</html>

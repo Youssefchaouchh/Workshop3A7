@@ -1,0 +1,36 @@
+<h1>Liste des patients</h1>
+
+{% if user.is_authenticated %}
+    <p>Connecté en tant que <b>{{ user.username }}</b></p>
+    <a href="{% url 'logout' %}">Se déconnecter</a>
+{% else %}
+    <a href="{% url 'login' %}">Se connecter</a>
+{% endif %}
+
+<br><br>
+<a href="{% url 'addPatient' %}">Ajouter un patient</a>
+<a href="{% url 'listedoctors' %}">Liste des docteurs</a>
+<br><br>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom d'utilisateur</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in patients %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.username }}</td>
+            <td>{{ p.phone }}</td>
+            <td><a href="{% url 'listeRendezvousbypatient' p.pk %}">Ses rendez-vous</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Aucun patient trouvé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
